@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>市场岗位周报 2026年6月第2周</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES (THEME)
+   Change these to change the whole look
+   =========================================== */
+:root {
+    --bg-primary: #0f0f0f;
+    --text-primary: #e8e4df;
+    --text-secondary: #9a9590;
+    --accent-warm: #d4a574;
+    --accent-pink: #e8b4b8;
+    --accent-gold: #c9b896;
+    --accent-terracotta: #c4695a;
+    --accent-cream: #e8d5c4;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --title-size: 80px;
+    --subtitle-size: 32px;
+    --body-size: 26px;
+    --small-size: 20px;
+    --slide-padding: 100px;
+    --content-gap: 28px;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-normal: 0.9s;
+}
+
+/* ===========================================
+   viewport-base.css FULL CONTENTS
+   Fixed 16:9 stage — mandatory base styles
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg-primary); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--bg-primary); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--bg-primary); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--bg-primary); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+    html, body { width: 1920px; height: auto; overflow: visible; background: var(--bg-primary); }
+    .deck-viewport { position: static; overflow: visible; background: var(--bg-primary); }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; } }
+
+/* ===========================================
+   DARK BOTANICAL — SHARED STYLES
+   =========================================== */
+* { box-sizing: border-box; }
+
+.slide {
+    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+}
+
+/* Ambient gradient circles (per-slide via data attributes) */
+.slide[data-ambient]::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -100px;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(212, 165, 116, 0.10) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.slide[data-ambient]::after {
+    content: '';
+    position: absolute;
+    bottom: -300px;
+    left: -150px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(232, 180, 184, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Accent lines — top left */
+.accent-line {
+    position: absolute;
+    left: 80px;
+    top: 100px;
+    width: 1px;
+    height: 160px;
+    background: linear-gradient(to bottom, var(--accent-gold), transparent);
+}
+
+.accent-line-2 {
+    position: absolute;
+    left: 88px;
+    top: 100px;
+    width: 1px;
+    height: 100px;
+    background: linear-gradient(to bottom, var(--accent-warm), transparent);
+}
+
+/* Decorative floating circles */
+.deco-circle {
+    position: absolute;
+    right: 120px;
+    bottom: 120px;
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(212, 165, 116, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.deco-circle-2 {
+    position: absolute;
+    right: 155px;
+    bottom: 155px;
+    width: 50px;
+    height: 50px;
+    border: 1px solid rgba(232, 180, 184, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+.deco-circle { animation: float 6s ease-in-out infinite; }
+.deco-circle-2 { animation: float 8s ease-in-out infinite reverse; }
+
+/* Page number indicator */
+.page-indicator {
+    position: absolute;
+    right: 80px;
+    bottom: 50px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: rgba(154, 149, 144, 0.4);
+}
+
+/* Section label — top of content slides */
+.section-label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 12px;
+}
+
+/* Slide content wrapper */
+.slide-content {
+    position: relative;
+    z-index: 2;
+    padding: var(--slide-padding);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Headings */
+h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+h2 {
+    font-family: var(--font-display);
+    font-size: var(--title-size);
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin: 0 0 16px 0;
+}
+
+h2 em {
+    font-style: italic;
+    color: var(--accent-warm);
+}
+
+h3 {
+    font-size: var(--subtitle-size);
+    font-weight: 300;
+    color: var(--text-secondary);
+    margin: 0 0 24px 0;
+    letter-spacing: 1px;
+}
+
+/* Body text */
+.body-text {
+    font-size: var(--body-size);
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 1100px;
+}
+
+.body-text strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ===========================================
+   ANIMATIONS — stagger reveals
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.slide.visible .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal:nth-child(1) { transition-delay: 0.1s; }
+.reveal:nth-child(2) { transition-delay: 0.2s; }
+.reveal:nth-child(3) { transition-delay: 0.3s; }
+.reveal:nth-child(4) { transition-delay: 0.4s; }
+.reveal:nth-child(5) { transition-delay: 0.5s; }
+.reveal:nth-child(6) { transition-delay: 0.6s; }
+.reveal:nth-child(7) { transition-delay: 0.7s; }
+
+/* ===========================================
+   SLIDE-SPECIFIC STYLES
+   =========================================== */
+
+/* ---- Cover (slide 0) ---- */
+.cover-slide {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cover-label {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+}
+
+.cover-title {
+    font-family: var(--font-display);
+    font-size: 96px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.cover-title em {
+    font-style: italic;
+    color: var(--accent-warm);
+}
+
+.cover-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--accent-gold);
+    margin: 28px auto;
+}
+
+.cover-subtitle {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+.cover-date {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(154, 149, 144, 0.5);
+    letter-spacing: 3px;
+    margin-top: 40px;
+}
+
+/* ---- Section divider ---- */
+.section-slide {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.section-slide .section-number {
+    font-family: var(--font-display);
+    font-size: 140px;
+    font-weight: 400;
+    color: rgba(212, 165, 116, 0.08);
+    line-height: 1;
+    margin-bottom: -20px;
+}
+
+.section-slide h2 {
+    font-size: 72px;
+}
+
+/* ---- Metric cards ---- */
+.metric-grid {
+    display: flex;
+    gap: 28px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.metric-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 36px 40px;
+    min-width: 260px;
+    flex: 1;
+}
+
+.metric-card .metric-value {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.metric-card .metric-value .change {
+    font-size: 20px;
+    font-family: var(--font-body);
+    font-weight: 300;
+    margin-left: 8px;
+}
+
+.metric-card .metric-value .change.up { color: #8fbc8f; }
+.metric-card .metric-value .change.down { color: #c4695a; }
+
+.metric-card .metric-label {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+.metric-card .metric-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(154, 149, 144, 0.6);
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* ---- Two-column layout ---- */
+.two-col {
+    display: flex;
+    gap: 60px;
+    margin-top: 16px;
+}
+
+.two-col .col {
+    flex: 1;
+}
+
+.two-col .col-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.two-col .col-title.good { color: var(--accent-gold); }
+.two-col .col-title.needs-work { color: var(--accent-pink); }
+
+.two-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.two-col ul li {
+    font-size: var(--small-size);
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    padding: 6px 0;
+    padding-left: 24px;
+    position: relative;
+}
+
+.two-col ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 8px;
+    height: 1px;
+    background: var(--accent-gold);
+}
+
+.two-col ul.good-list li::before { background: var(--accent-gold); }
+.two-col ul.needs-list li::before { background: var(--accent-pink); }
+
+/* ---- Bullet list ---- */
+.bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+}
+
+.bullet-list li {
+    font-size: var(--body-size);
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    padding: 8px 0;
+    padding-left: 32px;
+    position: relative;
+}
+
+.bullet-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20px;
+    width: 14px;
+    height: 1px;
+    background: var(--accent-warm);
+}
+
+.bullet-list li strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ---- Highlight box ---- */
+.highlight-box {
+    background: rgba(212, 165, 116, 0.06);
+    border-left: 2px solid var(--accent-warm);
+    border-radius: 0 8px 8px 0;
+    padding: 24px 32px;
+    margin-top: 16px;
+    max-width: 1100px;
+}
+
+.highlight-box p {
+    font-size: var(--body-size);
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.highlight-box p strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ---- Plan items ---- */
+.plan-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+}
+
+.plan-list li {
+    font-size: var(--small-size);
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    padding: 10px 0;
+    padding-left: 40px;
+    position: relative;
+}
+
+.plan-list li .plan-num {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 165, 116, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--accent-gold);
+}
+
+.plan-list li strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ===========================================
+   ON-SCREEN CONTROLS
+   =========================================== */
+.slide-controls {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(15, 15, 15, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 40px;
+    padding: 8px 20px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+.slide-controls.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.slide-controls button {
+    background: none;
+    border: none;
+    color: #e8e4df;
+    font-size: 18px;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+.slide-controls button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.slide-controls .slide-counter {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(232, 228, 223, 0.5);
+    letter-spacing: 1px;
+    min-width: 48px;
+    text-align: center;
+}
+.slide-controls .progress-dots {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+.slide-controls .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(232, 228, 223, 0.15);
+    transition: all 0.3s ease;
+}
+.slide-controls .dot.active {
+    background: var(--accent-gold, #c9b896);
+    width: 20px;
+    border-radius: 3px;
+}
+.slide-controls .dot.prev-done {
+    background: rgba(212, 165, 116, 0.3);
+}
+
+/* Click zones - invisible, cover left/right halves for tap navigation */
+.click-zone-left,
+.click-zone-right {
+    position: fixed;
+    top: 0;
+    height: 100%;
+    width: 35%;
+    z-index: 5000;
+    cursor: pointer;
+}
+.click-zone-left {
+    left: 0;
+}
+.click-zone-right {
+    right: 0;
+}
+
+/* ---- Closing slide ---- */
+.closing-slide {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.closing-slide .closing-text {
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.closing-slide .closing-text em {
+    font-style: italic;
+    color: var(--accent-warm);
+}
+
+.closing-slide .closing-sub {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 24px;
+}
+
+/* ---- Risk label ---- */
+.risk-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-terracotta);
+    border: 1px solid rgba(196, 105, 90, 0.3);
+    border-radius: 4px;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+}
+
+/* ---- KPI big number slide ---- */
+.big-number {
+    font-family: var(--font-display);
+    font-size: 120px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.big-number .unit {
+    font-size: 40px;
+    font-family: var(--font-body);
+    font-weight: 300;
+    color: var(--text-secondary);
+    margin-left: 4px;
+}
+
+.big-number .up-arrow {
+    font-size: 40px;
+    color: #8fbc8f;
+    font-family: var(--font-body);
+    font-weight: 300;
+}
+
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+
+        <!-- ===========================================
+             SLIDE 0: COVER
+             =========================================== -->
+        <section class="slide cover-slide active" data-ambient>
+            <div class="accent-line"></div>
+            <div class="accent-line-2"></div>
+            <div class="deco-circle"></div>
+            <div class="deco-circle-2"></div>
+            <div class="slide-content" style="align-items:center">
+                <div class="cover-label reveal">Weekly Report</div>
+                <h1 class="cover-title reveal">市场岗位<em>周报</em></h1>
+                <div class="cover-divider reveal"></div>
+                <p class="cover-subtitle reveal">2026年6月 · 第2周</p>
+                <p class="cover-date reveal">内部分享 · 市场部</p>
+            </div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 1: 本周摘要
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Summary</div>
+                <h2 class="reveal">本周<em>摘要</em></h2>
+                <p class="body-text reveal" style="margin-top:8px">
+                    本周围绕 <strong>新品线索增长</strong>、<strong>内容种草</strong>、<strong>渠道活动</strong> 和 <strong>销售支持</strong> 四条主线推进，
+                    完成 3 场线上推广、2 篇深度内容、1 套销售物料更新。
+                </p>
+                <div style="display:flex; gap:40px; margin-top:24px">
+                    <div class="reveal">
+                        <div style="font-family:var(--font-display); font-size:48px; color:var(--accent-gold); line-height:1">↑18%</div>
+                        <div style="font-size:15px; color:var(--text-secondary); margin-top:4px">整体曝光</div>
+                    </div>
+                    <div class="reveal">
+                        <div style="font-family:var(--font-display); font-size:48px; color:var(--accent-gold); line-height:1">↑12%</div>
+                        <div style="font-size:15px; color:var(--text-secondary); margin-top:4px">有效线索</div>
+                    </div>
+                    <div class="reveal">
+                        <div style="font-family:var(--font-display); font-size:48px; color:var(--text-secondary); line-height:1">32%</div>
+                        <div style="font-size:15px; color:var(--text-secondary); margin-top:4px">高质量线索占比</div>
+                    </div>
+                </div>
+                <div class="reveal" style="margin-top:20px">
+                    <div class="highlight-box">
+                        <p><strong>下周重点</strong> 渠道精细化分层 × 内容转化效率优化，把高质量线索占比提上去。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="page-indicator reveal">01</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 2: 核心目标
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Focus</div>
+                <h2 class="reveal">核心<em>目标</em></h2>
+                <p class="body-text reveal" style="margin-bottom:8px">提升品牌曝光 · 沉淀有效线索 · 支持销售转化</p>
+                <div class="metric-grid">
+                    <div class="metric-card reveal">
+                        <div class="metric-value">12.8万</div>
+                        <div class="metric-label">内容曝光</div>
+                        <div class="metric-desc">公众号 + 视频号 + 行业社群</div>
+                    </div>
+                    <div class="metric-card reveal">
+                        <div class="metric-value">214</div>
+                        <div class="metric-label">直播报名</div>
+                        <div class="metric-desc">到场率 46%</div>
+                    </div>
+                    <div class="metric-card reveal">
+                        <div class="metric-value">91 <span class="change up">↑12%</span></div>
+                        <div class="metric-label">有效线索</div>
+                        <div class="metric-desc">326 条线索中筛选</div>
+                    </div>
+                    <div class="metric-card reveal">
+                        <div class="metric-value">37</div>
+                        <div class="metric-label">销售跟进反馈</div>
+                        <div class="metric-desc">较上周 ↓6%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-indicator reveal">02</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 3: 品牌曝光
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Brand Exposure</div>
+                <h2 class="reveal">品牌<em>曝光</em></h2>
+                <div class="big-number reveal">12.8<span class="unit">万</span> <span class="up-arrow">↑18%</span></div>
+                <p class="body-text reveal" style="margin-top:8px">
+                    围绕新品卖点完成公众号、视频号和行业社群分发，<strong>视频号短内容贡献主要增量</strong>。
+                    行业社群转发效果优于泛渠道投放。
+                </p>
+                <div class="reveal" style="margin-top:20px">
+                    <div class="highlight-box">
+                        <p><strong>核心发现</strong> 视频号短内容 ROI 最高，下周重点加码短视频素材生产。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="page-indicator reveal">03</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 4: 线索增长
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Leads Generation</div>
+                <h2 class="reveal">线索<em>增长</em></h2>
+                <p class="body-text reveal" style="margin-bottom:20px">
+                    通过白皮书下载、直播报名和社群私信收集线索 <strong>326 条</strong>，
+                    其中有效线索 <strong>91 条</strong>，较上周 ↑12%。
+                </p>
+                <div style="display:flex; gap:40px; align-items:flex-end">
+                    <div class="reveal">
+                        <div style="font-family:var(--font-display); font-size:72px; color:var(--text-primary); line-height:1">326</div>
+                        <div style="font-size:15px; color:var(--text-secondary); margin-top:4px">总线索</div>
+                    </div>
+                    <div style="font-size:32px; color:var(--text-secondary); padding-bottom:12px">→</div>
+                    <div class="reveal">
+                        <div style="font-family:var(--font-display); font-size:72px; color:var(--accent-gold); line-height:1">91</div>
+                        <div style="font-size:15px; color:var(--text-secondary); margin-top:4px">有效线索</div>
+                    </div>
+                    <div style="font-size:32px; color:var(--text-secondary); padding-bottom:12px">→</div>
+                    <div class="reveal">
+                        <div style="font-family:var(--font-display); font-size:72px; color:var(--accent-terracotta); line-height:1">37</div>
+                        <div style="font-size:15px; color:var(--text-secondary); margin-top:4px">销售跟进</div>
+                    </div>
+                </div>
+                <div class="reveal" style="margin-top:16px">
+                    <ul class="bullet-list">
+                        <li>白皮书下载带来的线索<strong>意向更明确</strong>，质量最高</li>
+                        <li>部分线索预算周期偏长，需要<strong>持续培育</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="page-indicator reveal">04</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 5: 新品推广内容
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Content Marketing</div>
+                <h2 class="reveal">新品推广<em>内容</em></h2>
+                <p class="body-text reveal" style="margin-bottom:16px">
+                    围绕三个核心卖点展开：
+                </p>
+                <div style="display:flex; gap:24px; margin-bottom:20px">
+                    <div class="metric-card reveal" style="border-color:rgba(212,165,116,0.15)">
+                        <div style="font-size:15px; color:var(--accent-gold); margin-bottom:4px">卖点一</div>
+                        <div style="font-size:20px; color:var(--text-primary); font-weight:300">降本增效</div>
+                    </div>
+                    <div class="metric-card reveal" style="border-color:rgba(212,165,116,0.15)">
+                        <div style="font-size:15px; color:var(--accent-gold); margin-bottom:4px">卖点二</div>
+                        <div style="font-size:20px; color:var(--text-primary); font-weight:300">快速接入</div>
+                    </div>
+                    <div class="metric-card reveal" style="border-color:rgba(212,165,116,0.15)">
+                        <div style="font-size:15px; color:var(--accent-gold); margin-bottom:4px">卖点三</div>
+                        <div style="font-size:20px; color:var(--text-primary); font-weight:300">可量化效果</div>
+                    </div>
+                </div>
+                <p class="body-text reveal" style="font-size:var(--small-size)">
+                    完成 <strong>2 篇长图文</strong> + <strong>5 条短内容</strong>脚本。案例型标题点击率最好，
+                    说明目标用户更关注真实业务收益，而非功能介绍。
+                </p>
+            </div>
+            <div class="page-indicator reveal">05</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 6: 有效做法
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Key Learning</div>
+                <h2 class="reveal">什么<em>有效</em></h2>
+                <div class="reveal" style="margin-top:8px">
+                    <div class="highlight-box" style="max-width:1200px; background:rgba(212,165,116,0.08); border-left-color:var(--accent-gold); padding:32px 40px;">
+                        <p style="font-size:28px; line-height:1.7"><strong>将产品能力翻译成业务语言</strong>，在开头直接给出客户场景和结果数字，能明显提升阅读完成率和咨询转化。</p>
+                    </div>
+                </div>
+                <div style="display:flex; gap:40px; margin-top:32px">
+                    <div class="reveal" style="flex:1">
+                        <div style="font-size:14px; color:var(--text-secondary); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px">做法</div>
+                        <div style="font-size:20px; color:var(--text-primary); font-weight:300">场景痛点切入 → 案例结果 → 方案引出</div>
+                    </div>
+                    <div class="reveal" style="flex:1">
+                        <div style="font-size:14px; color:var(--text-secondary); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px">效果</div>
+                        <div style="font-size:20px; color:var(--text-primary); font-weight:300">阅读完成率 ↑ · 咨询转化 ↑</div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-indicator reveal">06</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 7: 渠道活动
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Channel Activities</div>
+                <h2 class="reveal">渠道<em>活动</em></h2>
+                <p class="body-text reveal" style="margin-bottom:20px">
+                    本周完成 <strong>3 场</strong>线上渠道动作，带来大量初步关注，但线索质量分化明显。
+                </p>
+                <div style="display:flex; gap:28px">
+                    <div class="metric-card reveal">
+                        <div class="metric-value">1</div>
+                        <div class="metric-label">行业直播</div>
+                        <div class="metric-desc">报名 214 人 · 到场率 46%<br>互动集中在价格、部署周期</div>
+                    </div>
+                    <div class="metric-card reveal">
+                        <div class="metric-value">2</div>
+                        <div class="metric-label">社群联合推广</div>
+                        <div class="metric-desc">垂直行业社群 <strong>转化更高</strong><br>通用泛社群质量分化</div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-indicator reveal">07</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 8: 表现较好 vs 需要优化
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Retrospective</div>
+                <h2 class="reveal">复盘<em>对比</em></h2>
+                <div class="two-col">
+                    <div class="col reveal">
+                        <div class="col-title good">✓ 表现较好</div>
+                        <ul class="good-list">
+                            <li>白皮书下载线索意向更明确</li>
+                            <li>垂直行业社群转化效率更高</li>
+                            <li>直播问答推动销售跟进</li>
+                        </ul>
+                    </div>
+                    <div class="col reveal">
+                        <div class="col-title needs-work">△ 需要优化</div>
+                        <ul class="needs-list">
+                            <li>渠道名单缺少行业标签</li>
+                            <li>报名页卖点仍偏产品化</li>
+                            <li>直播后跟进节奏不统一</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="page-indicator reveal">08</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 9: 销售物料支持
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Sales Enablement</div>
+                <h2 class="reveal">销售物料<em>支持</em></h2>
+                <p class="body-text reveal" style="margin-bottom:16px">
+                    根据销售团队反馈，本周补充了以下物料，已同步给华东、华南两组团队：
+                </p>
+                <ul class="bullet-list">
+                    <li class="reveal"><strong>竞品对比表</strong> — 强化「相比替代方案的优势」</li>
+                    <li class="reveal"><strong>客户案例单页</strong> — 重点回答「为什么现在要做」</li>
+                </ul>
+                <div class="reveal" style="margin-top:20px">
+                    <div class="highlight-box">
+                        <p>销售反馈客户沟通效率有所提升，但部分页面仍需更明确的 <strong>ROI 测算</strong> 和 <strong>行业化案例</strong>。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="page-indicator reveal">09</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 10: 问题与风险
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Risk & Issues</div>
+                <h2 class="reveal">问题与<em>风险</em></h2>
+                <div class="risk-tag reveal">⚠ 主要风险</div>
+                <p class="body-text reveal" style="margin-top:4px; font-size:var(--subtitle-size); color:var(--text-primary)">
+                    曝光和线索增长较快，但<strong>高意向线索占比不足</strong>。
+                </p>
+                <p class="body-text reveal" style="margin-top:0">
+                    若后续不做分层运营，销售侧可能出现跟进成本上升、转化效率下降。
+                </p>
+                <ul class="bullet-list" style="margin-top:16px">
+                    <li class="reveal">渠道质量差异大，需建立<strong>来源标签和线索评分规则</strong></li>
+                    <li class="reveal">内容仍偏"介绍产品"，对<strong>行业痛点</strong>和<strong>客户语言</strong>呈现不够</li>
+                    <li class="reveal">直播报名到销售跟进存在<strong>断点</strong>，需统一 24h 触达 SOP</li>
+                </ul>
+            </div>
+            <div class="page-indicator reveal">10</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 11: 下周计划
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Next Week Plan</div>
+                <h2 class="reveal">下周<em>计划</em></h2>
+                <ul class="plan-list">
+                    <li class="reveal">
+                        <span class="plan-num">01</span>
+                        完成渠道<strong>线索分层表</strong>，按行业、岗位、预算周期、意向程度做标签
+                    </li>
+                    <li class="reveal">
+                        <span class="plan-num">02</span>
+                        优化直播<strong>报名页首屏文案</strong>，突出客户收益、案例数字和适用场景
+                    </li>
+                    <li class="reveal">
+                        <span class="plan-num">03</span>
+                        新增 <strong>1 篇客户案例</strong>长文 + <strong>3 条短视频</strong>脚本，重点验证案例型内容转化
+                    </li>
+                    <li class="reveal">
+                        <span class="plan-num">04</span>
+                        与销售团队共创 <strong>ROI 测算页</strong>，提升中后段商机推进效率
+                    </li>
+                </ul>
+            </div>
+            <div class="page-indicator reveal">11</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 12: 下周目标
+             =========================================== -->
+        <section class="slide" data-ambient>
+            <div class="slide-content">
+                <div class="section-label reveal">Goal</div>
+                <h2 class="reveal">下周<em>目标</em></h2>
+                <div class="big-number reveal" style="font-size:140px">
+                    32%<span class="unit">有效线索率</span>
+                </div>
+                <p class="body-text reveal" style="margin-top:12px; max-width:1200px">
+                    在保持曝光增长的基础上，重点提升线索质量，形成一套可复用的
+                    <strong>「活动报名 → 内容培育 → 销售跟进」</strong> 闭环流程。
+                </p>
+            </div>
+            <div class="page-indicator reveal">12</div>
+        </section>
+
+        <!-- ===========================================
+             SLIDE 13: CLOSING
+             =========================================== -->
+        <section class="slide closing-slide" data-ambient>
+            <div class="accent-line"></div>
+            <div class="accent-line-2"></div>
+            <div class="deco-circle"></div>
+            <div class="deco-circle-2"></div>
+            <div class="slide-content" style="align-items:center">
+                <div class="closing-text reveal">市场岗位<em>周报</em></div>
+                <div class="cover-divider reveal"></div>
+                <p class="closing-sub reveal">2026年6月 · 第2周</p>
+                <p class="reveal" style="font-family:var(--font-body); font-size:15px; color:rgba(154,149,144,0.4); margin-top:40px; letter-spacing:2px">感谢阅读 · 下周见</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Click zones for tap navigation -->
+<div class="click-zone-left" id="clickZoneLeft" title="上一页"></div>
+<div class="click-zone-right" id="clickZoneRight" title="下一页"></div>
+
+<!-- On-screen controls -->
+<div class="slide-controls" id="slideControls">
+    <button id="prevBtn" title="上一页 (←)">‹</button>
+    <div class="progress-dots" id="progressDots"></div>
+    <div class="slide-counter" id="slideCounter">1/14</div>
+    <button id="nextBtn" title="下一页 (→)">›</button>
+</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.currentSlide = 0;
+        this.stage = document.getElementById('deckStage');
+        this.touchStartX = 0;
+        this.touchStartY = 0;
+        this.controlsTimeout = null;
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupWheelNav();
+        this.setupClickZones();
+        this.buildProgressDots(this.slides.length);
+        this.setupControlsBar();
+        this.showSlide(0);
+    }
+
+    setupStageScale() {
+        const scale = () => {
+            const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * factor) / 2;
+            const y = (window.innerHeight - 1080 * factor) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            if (e.target.getAttribute('contenteditable')) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault();
+                this.next();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                this.prev();
+            } else if (e.key === 'Home') {
+                this.showSlide(0);
+            } else if (e.key === 'End') {
+                this.showSlide(this.slides.length - 1);
+            }
+        });
+    }
+
+    setupTouchNav() {
+        document.addEventListener('touchstart', (e) => {
+            this.touchStartX = e.changedTouches[0].screenX;
+            this.touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - this.touchStartX;
+            const dy = e.changedTouches[0].screenY - this.touchStartY;
+            if (Math.abs(dx) > Math.abs(dy)) {
+                if (Math.abs(dx) > 50) {
+                    dx < 0 ? this.next() : this.prev();
+                }
+            } else {
+                if (Math.abs(dy) > 50) {
+                    dy < 0 ? this.next() : this.prev();
+                }
+            }
+        }, { passive: true });
+    }
+
+    setupWheelNav() {
+        let ticking = false;
+        document.addEventListener('wheel', (e) => {
+            if (ticking) return;
+            ticking = true;
+            setTimeout(() => { ticking = false; }, 600);
+            if (e.deltaY > 0) this.next();
+            else this.prev();
+        }, { passive: true });
+    }
+
+    setupClickZones() {
+        document.getElementById('clickZoneLeft').addEventListener('click', () => this.prev());
+        document.getElementById('clickZoneRight').addEventListener('click', () => this.next());
+        // Also allow clicking anywhere on the slide (outside zones) to advance
+        this.stage.addEventListener('click', (e) => {
+            // Only if click is on the stage itself or a non-interactive element
+            if (e.target.closest('.click-zone-left') || e.target.closest('.click-zone-right')) return;
+            if (e.target.closest('button') || e.target.closest('a') || e.target.getAttribute('contenteditable')) return;
+            // If click is on the right 50% of visible stage area, advance
+            const rect = this.stage.getBoundingClientRect();
+            const stageX = (e.clientX - rect.left) / rect.width;
+            if (stageX > 0.5) this.next();
+            else this.prev();
+        });
+    }
+
+    setupControlsBar() {
+        const controls = document.getElementById('slideControls');
+        document.getElementById('prevBtn').addEventListener('click', () => this.prev());
+        document.getElementById('nextBtn').addEventListener('click', () => this.next());
+
+        // Show controls briefly on any interaction, then auto-hide
+        const showTemporarily = () => {
+            controls.classList.add('show');
+            clearTimeout(this.controlsTimeout);
+            this.controlsTimeout = setTimeout(() => {
+                controls.classList.remove('show');
+            }, 3000);
+        };
+
+        // Show on mouse move near bottom
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerHeight - e.clientY < 80) {
+                showTemporarily();
+            }
+        });
+
+        // Show after any slide change
+        this._showControls = showTemporarily;
+    }
+
+    buildProgressDots(count) {
+        const container = document.getElementById('progressDots');
+        container.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            container.appendChild(dot);
+        }
+    }
+
+    next() { this.showSlide(this.currentSlide + 1); }
+    prev() { this.showSlide(this.currentSlide - 1); }
+
+    showSlide(index) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === this.currentSlide);
+            slide.classList.toggle('visible', i === this.currentSlide);
+        });
+
+        // Update progress dots and counter
+        const dots = document.querySelectorAll('#progressDots .dot');
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === this.currentSlide);
+            dot.classList.toggle('prev-done', i < this.currentSlide);
+        });
+        document.getElementById('slideCounter').textContent =
+            `${this.currentSlide + 1}/${this.slides.length}`;
+
+        // Reset animations
+        const active = this.slides[this.currentSlide];
+        if (active) {
+            active.style.opacity = '0.999';
+            requestAnimationFrame(() => {
+                active.style.opacity = '';
+            });
+        }
+
+        // Show controls briefly
+        if (this._showControls) this._showControls();
+    }
+}
+
+/* ===========================================
+   INLINE EDITING — hover hotzone + E key
+   =========================================== */
+(function() {
+    let editMode = false;
+
+    // Create hotzone and toggle button
+    const hotzone = document.createElement('div');
+    hotzone.className = 'edit-hotzone';
+    hotzone.style.cssText = 'position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer;';
+
+    const toggle = document.createElement('button');
+    toggle.id = 'editToggle';
+    toggle.textContent = '✏️';
+    toggle.title = 'Edit mode (E)';
+    toggle.style.cssText =
+        'position:fixed;top:12px;left:12px;z-index:10001;opacity:0;pointer-events:none;' +
+        'transition:opacity 0.3s ease;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);' +
+        'border-radius:8px;padding:8px 12px;font-size:18px;cursor:pointer;backdrop-filter:blur(8px);';
+
+    document.body.appendChild(hotzone);
+    document.body.appendChild(toggle);
+
+    let hideTimeout = null;
+
+    function showToggle() {
+        clearTimeout(hideTimeout);
+        toggle.classList.add('show');
+        toggle.style.opacity = '1';
+        toggle.style.pointerEvents = 'auto';
+    }
+
+    function hideToggle() {
+        hideTimeout = setTimeout(() => {
+            if (!editMode) {
+                toggle.classList.remove('show');
+                toggle.style.opacity = '0';
+                toggle.style.pointerEvents = 'none';
+            }
+        }, 400);
+    }
+
+    hotzone.addEventListener('mouseenter', showToggle);
+    hotzone.addEventListener('mouseleave', hideToggle);
+    toggle.addEventListener('mouseenter', showToggle);
+    toggle.addEventListener('mouseleave', hideToggle);
+    hotzone.addEventListener('click', () => toggleEditMode());
+
+    function toggleEditMode() {
+        editMode = !editMode;
+        toggle.textContent = editMode ? '🔒' : '✏️';
+        toggle.style.background = editMode ? 'rgba(212,165,116,0.2)' : 'rgba(255,255,255,0.1)';
+        toggle.style.borderColor = editMode ? 'var(--accent-warm, #d4a574)' : 'rgba(255,255,255,0.2)';
+        if (editMode) {
+            toggle.style.opacity = '1';
+            toggle.style.pointerEvents = 'auto';
+        }
+        document.querySelectorAll('.slide.visible *').forEach(el => {
+            if (editMode) {
+                el.contentEditable = true;
+            } else {
+                el.contentEditable = false;
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) {
+            toggleEditMode();
+        }
+        // Ctrl+S to save
+        if ((e.ctrlKey || e.metaKey) && e.key === 's' && editMode) {
+            e.preventDefault();
+            const content = document.documentElement.outerHTML;
+            const blob = new Blob([content], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '市场岗位周报_2026年6月第2周.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    });
+
+    // Toggle button click handler
+    toggle.addEventListener('click', toggleEditMode);
+})();
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => new SlidePresentation());
+</script>
+</body>
+</html>
